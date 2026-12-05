@@ -1,8 +1,10 @@
 # MUTAV Stellar — Protocol Layer
 
-The **Stellar protocol layer** for MUTAV Finance: the audited `Fund` Soroban contract + the TypeScript SDK that consumers use to read chain state and compose transactions. Part of the NearX acceleration program.
+The **Stellar protocol layer** for MUTAV Finance: the `Fund` Soroban contract + the TypeScript SDK that consumers use to read chain state and compose transactions. Part of the NearX acceleration program.
 
-> *Contrato Soroban auditado + SDK TypeScript do MUTAV. Programa de aceleração NearX.*
+> **Status: not audited.** The contracts have had internal review only, with no third-party audit. Do not use with real funds. The SDK is not yet published to npm; install from source (see [Setup](#setup)).
+
+> *Contrato Soroban (não auditado; apenas revisão interna) + SDK TypeScript do MUTAV. Programa de aceleração NearX.*
 
 ## Scope
 
@@ -10,8 +12,8 @@ The **Stellar protocol layer** for MUTAV Finance: the audited `Fund` Soroban con
 
 This repo houses two surfaces, both kept under strict change control because a bug here moves money:
 
-- **Rust contract** (`contracts/`) — audit-gated, slow change cadence, the smallest changeable thing in the system.
-- **TS SDK** (`src/`) — published as `@mutav-finance/mutav-stellar`. Read-oriented; composes chain reads and produces transaction XDRs for consumers to sign. Holds no keys.
+- **Rust contract** (`contracts/`) — to be audit-gated before mainnet (not yet audited), slow change cadence, the smallest changeable thing in the system.
+- **TS SDK** (`src/`) — package name `@mutav-finance/mutav-stellar`, not yet published to npm (install from source). Read-oriented; composes chain reads and produces transaction XDRs for consumers to sign. Holds no keys.
 
 UI and operator-runtime code live on `mutav-app` by design (see [the two-repo split](#the-two-repo-split) below).
 
@@ -21,19 +23,19 @@ The protocol is delivered across two repos, separated by audit surface and chang
 
 ```mermaid
 flowchart LR
-  STL[mutav-stellar<br/>Fund contract + SDK<br/>audited; slow cadence]
+  STL[mutav-stellar<br/>Fund contract + SDK<br/>not yet audited; slow cadence]
   APP[mutav-app<br/>Turborepo monorepo<br/>persona apps + Mutav API]
   APP -->|consumes SDK| STL
 ```
 
 | Repo | Stack | Audience | Why separate |
 |---|---|---|---|
-| **`mutav-stellar`** (here) | Rust + Bun | Protocol team | Audited contract; tight change control; no UI, no operator keys |
+| **`mutav-stellar`** (here) | Rust + Bun | Protocol team | Contract (audit planned, not yet audited); tight change control; no UI, no operator keys |
 | [`mutav-finance/mutav-app`](https://github.com/mutav-finance/mutav-app) | Next.js 16 + Convex + Turborepo | Agencies, investors, protocol-team admin | Web surface (persona apps on `*.mutav.finance`) + **Mutav API** (Convex backend) + the KMS-backed Convex Actions that hold operator authority |
 
 Dependency: `mutav-app` consumes this repo's SDK; the direction does not reverse. The standalone [`mutav-fund`](https://github.com/mutav-finance/mutav-fund) web3 portal soft-deprecates into `mutav-app/apps/fund/` as part of the monorepo migration ([`mutav-fund#11`](https://github.com/mutav-finance/mutav-fund/issues/11)).
 
-**Boundary rule** — *custody-locality claim, not a system-wide security guarantee*: this repo's deployment is the on-chain contract + the published SDK. Operator and admin authority live on `mutav-app` (KMS-backed Convex Action and hardware wallet inside `apps/admin/` respectively); end-user custody (agencies, investors) is wallet-held and out of scope here. See [`02-actors-and-trust.md`](./docs/architecture/02-actors-and-trust.md) for the full trust model — including off-chain routing surfaces (e.g. the agency app displaying which address agencies pay) that a compromised consumer could still affect without touching any key.
+**Boundary rule** — *custody-locality claim, not a system-wide security guarantee*: this repo's deployment is the on-chain contract + the SDK. Operator and admin authority live on `mutav-app` (KMS-backed Convex Action and hardware wallet inside `apps/admin/` respectively); end-user custody (agencies, investors) is wallet-held and out of scope here. See [`02-actors-and-trust.md`](./docs/architecture/02-actors-and-trust.md) for the full trust model — including off-chain routing surfaces (e.g. the agency app displaying which address agencies pay) that a compromised consumer could still affect without touching any key.
 
 **Trade-offs** of the split: SDK release coordination + cross-repo CI gates between `mutav-stellar` and `mutav-app`. These are real costs; the benefit (audit-gating only the contract surface) is the trade we accept.
 
@@ -53,6 +55,7 @@ Protocol-wide strategy, whitepaper, and brand assets live in [`mutav-finance/mut
 ```bash
 git clone https://github.com/mutav-finance/mutav-stellar.git
 cd mutav-stellar
+bun install --frozen-lockfile
 git config core.hooksPath .githooks
 ```
 

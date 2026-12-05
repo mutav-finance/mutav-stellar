@@ -5,15 +5,15 @@
 ## Project
 MUTAV — onchain rental guarantee infrastructure.
 
-This is the **Stellar protocol layer** for MUTAV: the `Fund` Soroban contract plus the published TypeScript SDK. The audited surface. No daemons, no operator-key custody, no UI — those live on [`mutav-app`](https://github.com/mutav-finance/mutav-app).
+This is the **Stellar protocol layer** for MUTAV: the `Fund` Soroban contract plus the TypeScript SDK (not yet published to npm). The surface that will be audited; not audited yet (internal review only). No daemons, no operator-key custody, no UI — those live on [`mutav-app`](https://github.com/mutav-finance/mutav-app).
 
 ## Research knowledge base (lives in `mutav`)
 
 Protocol-wide continuous research lives in the sibling [`mutav`](https://github.com/mutav-finance/mutav) repo as an Obsidian vault at `mutav/research/` — six watch-streams (internal protocol changes, RWA/tokenization, Stellar/Soroban, Brazil market & regulation, security vulnerabilities, security governance / certifications) with a daily auto-update. **Don't scatter research notes in this repo.** To add a source/reference (papers, audits, exploit write-ups, peer protocols), drop it in `../mutav/research/99-Inbox/intake.md` for triage — procedure in the `triage-source` skill at `../mutav/.claude/skills/`.
 
 Scope of this repo:
-- **Rust contract** (`contracts/`) — Soroban `Fund`. Audit-gated, slow cadence; the smallest changeable thing.
-- **TS SDK** (`src/`) — published as `@mutav-finance/mutav-stellar`. Consumed by `mutav-app` for chain reads + transaction composition.
+- **Rust contract** (`contracts/`) — Soroban `Fund`. To be audit-gated (not audited yet), slow cadence; the smallest changeable thing.
+- **TS SDK** (`src/`) — package `@mutav-finance/mutav-stellar`, not yet published to npm. Consumed by `mutav-app` for chain reads + transaction composition.
 
 Two-repo split (per [`#57`](https://github.com/mutav-finance/mutav-finance/issues) — see [`docs/architecture/01-protocol-overview.md`](docs/architecture/01-protocol-overview.md#repo-split) for the canonical write-up):
 - **`mutav-stellar`** (here): contract + SDK. Protocol-only.
@@ -21,7 +21,7 @@ Two-repo split (per [`#57`](https://github.com/mutav-finance/mutav-finance/issue
 
 `mutav-app` consumes this repo's SDK; the dependency direction does not reverse.
 
-**Boundary rule** (custody-locality, not a system-wide security guarantee): operator/admin keys do not live in this repo's deployment surface anymore — operator authority lives in a KMS-backed Convex Action on `mutav-app`, admin authority on a hardware wallet inside `mutav-app/apps/admin/`. This repo's deployment is the on-chain contract and the published SDK. See [`docs/architecture/02-actors-and-trust.md`](docs/architecture/02-actors-and-trust.md) for the full trust model — including off-chain routing surfaces (e.g. the agency app displaying payment addresses) that a compromised consumer could affect without touching any key.
+**Boundary rule** (custody-locality, not a system-wide security guarantee): operator/admin keys do not live in this repo's deployment surface anymore — operator authority lives in a KMS-backed Convex Action on `mutav-app`, admin authority on a hardware wallet inside `mutav-app/apps/admin/`. This repo's deployment is the on-chain contract and the SDK. See [`docs/architecture/02-actors-and-trust.md`](docs/architecture/02-actors-and-trust.md) for the full trust model — including off-chain routing surfaces (e.g. the agency app displaying payment addresses) that a compromised consumer could affect without touching any key.
 
 ## Terminology (overloaded across repos)
 

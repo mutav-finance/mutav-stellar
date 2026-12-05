@@ -4,7 +4,7 @@ Durable facts that survive context resets. Append as decisions land; remove when
 
 ## Repo identity
 
-- **Audited surface.** Soroban `Fund` contract (Rust) + read-oriented TS SDK published as `@mutav-finance/mutav-stellar`.
+- **Audit surface (not audited yet; internal review only).** Soroban `Fund` contract (Rust) + read-oriented TS SDK packaged as `@mutav-finance/mutav-stellar` (not yet published to npm).
 - **No keys here.** Operator authority lives on `mutav-app` (KMS-backed Convex Actions); admin authority is a hardware wallet inside `mutav-app/apps/admin/`. The SDK composes XDRs; consumers sign.
 - **NearX acceleration cohort** (program participation; affects cadence + review gates).
 
