@@ -6,7 +6,7 @@ The on-chain surface for the pilot stage described in [`mutav-whitepaper.en.md` 
 
 | Path | Whitepaper § | Role | Code shape |
 | --- | --- | --- | --- |
-| `reserve_vault/` | §5.4 | Custodial safe holding TESOURO + USDC sleeve. Admin-gated `withdraw(asset, amount, destination, ref_hash)` is the single value-flow path; asset and destination allowlists are admin-managed. All policy (per-asset caps, timelocks, signer thresholds) lives in the OZ Smart Account that holds the `admin` authority. Per-asset `balance(asset)` view enables publishable adequacy checks off-chain. | Soroban Rust crate (audited surface). |
+| `reserve_vault/` | §5.4 | Custodial safe holding TESOURO + USDC sleeve. Admin-gated `withdraw(asset, amount, destination, ref_hash)` is the single value-flow path; asset and destination allowlists are admin-managed. All policy (per-asset caps, timelocks, signer thresholds) lives in the OZ Smart Account that holds the `admin` authority. Per-asset `balance(asset)` view enables publishable adequacy checks off-chain. | Soroban Rust crate (audit surface; not yet audited). |
 | `collateral_token/` | §5.2, §11h | `MUTAV-COL` — per-lease representative collateral record. **Classic Stellar asset wrapped by SAC** with `AUTH_REQUIRED` / `AUTH_REVOCABLE` / `AUTH_CLAWBACK_ENABLED` + SEP-8 approval server. **Strictly representative — no yield, no rebase, no redemption to a varying amount.** | Issuance + control scripts (no contract code; SAC ships the controls). |
 
 ### `reserve_vault/` entry points

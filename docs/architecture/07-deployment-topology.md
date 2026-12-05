@@ -33,7 +33,7 @@ flowchart LR
   USER -.signs.-> C
 ```
 
-Two repos, one dependency direction. `mutav-app` consumes this repo's SDK. **Operator-key custody lives behind the KMS-backed Convex Actions on `mutav-app`**; admin authority lives in a hardware wallet inside `apps/admin/`; investor and agency authority is end-user-wallet-held. This repo's deployment is the on-chain contract + the published SDK — no signing keys.
+Two repos, one dependency direction. `mutav-app` consumes this repo's SDK. **Operator-key custody lives behind the KMS-backed Convex Actions on `mutav-app`**; admin authority lives in a hardware wallet inside `apps/admin/`; investor and agency authority is end-user-wallet-held. This repo's deployment is the on-chain contract + the SDK — no signing keys.
 
 
 ## Current (testnet, snapshot 2026-05-29 — historical reference)

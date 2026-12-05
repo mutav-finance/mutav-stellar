@@ -40,7 +40,7 @@ It fails for the responsibilities that span an on-chain/off-chain transaction bo
 
 Three reasons:
 
-1. **Key custody**. The operator key has to live somewhere; KMS-backed Convex Actions are the target. This repo's deployment is the on-chain contract + the published SDK — no signing keys.
+1. **Key custody**. The operator key has to live somewhere; KMS-backed Convex Actions are the target. This repo's deployment is the on-chain contract + the SDK — no signing keys.
 2. **Cadence**. The contract is audit-gated; the operational layer is not. Putting them in the same repo as the prior shape did meant every operational tweak inherited the contract repo's change-control overhead. Moving the operational layer to `mutav-app` lets it iterate at the Convex repo's normal cadence.
 3. **Code reuse**. The operational layer needs to read off-chain data (Etherfuse yield, partner-payment context, KYC state) that `mutav-app`'s Convex tables already hold. Co-locating the Actions with that data eliminates a cross-repo data fetch.
 

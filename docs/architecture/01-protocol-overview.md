@@ -48,14 +48,14 @@ Several terms are domain-overloaded across the two protocol repos. The repo spli
 
 The protocol is delivered across **two repositories** (consolidated 2026-05-30 per [`#57`](https://github.com/mutav-finance/mutav-stellar/issues/57)) — separated by audit surface and change cadence:
 
-- **`mutav-stellar`** (this repo) — the **protocol layer**: the `Fund` Rust contract (audit-gated, slow cadence) plus the TypeScript SDK published as `@mutav-finance/mutav-stellar`. Read-oriented SDK; composes chain reads and produces transaction XDRs for consumers to sign. **No daemons, no operator key custody, no UI.**
+- **`mutav-stellar`** (this repo) — the **protocol layer**: the `Fund` Rust contract (to be audit-gated, not audited yet; slow cadence) plus the TypeScript SDK packaged as `@mutav-finance/mutav-stellar` (not yet published to npm). Read-oriented SDK; composes chain reads and produces transaction XDRs for consumers to sign. **No daemons, no operator key custody, no UI.**
 - **`mutav-app`** (sibling, "the web side") — Turborepo monorepo that holds everything else: the persona-app shells served on `*.mutav.finance` subdomains (agency / investor / admin / etc.) plus the **Mutav API** (Convex backend). The operator runtime that previously lived here as Bun daemons moves to **KMS-backed Convex Actions** on `mutav-app`; admin authority lives in a hardware wallet inside `mutav-app/apps/admin/`. Consumes this repo's SDK.
 
 Dependency: `mutav-app` consumes `mutav-stellar`'s SDK; the direction does not reverse.
 
 The standalone [`mutav-fund`](https://github.com/mutav-finance/mutav-fund) web3 portal (formerly the third repo in this split) is soft-deprecating into `mutav-app/apps/fund/` as part of the monorepo migration ([`mutav-fund#11`](https://github.com/mutav-finance/mutav-fund/issues/11), [`mutav-app#139`](https://github.com/mutav-finance/mutav-app/issues/139)). Until the fold-in completes, `mutav-fund/main` remains the live web3 portal.
 
-**Boundary rule** (custody-locality, not a system-wide security guarantee): this repo's deployment is the on-chain contract + the published SDK. Operator and admin authority live on `mutav-app`; end-user custody (agencies, investors) is wallet-held. See [`02-actors-and-trust.md`](./02-actors-and-trust.md) for the full trust model, including off-chain routing surfaces a compromised consumer could affect without touching any key.
+**Boundary rule** (custody-locality, not a system-wide security guarantee): this repo's deployment is the on-chain contract + the SDK. Operator and admin authority live on `mutav-app`; end-user custody (agencies, investors) is wallet-held. See [`02-actors-and-trust.md`](./02-actors-and-trust.md) for the full trust model, including off-chain routing surfaces a compromised consumer could affect without touching any key.
 
 *Trade-offs of the split*: SDK release coordination + cross-repo CI gates between `mutav-stellar` and `mutav-app`. These are real costs; the benefit (audit-gating only the contract surface) is the trade we accept.
 
