@@ -1,5 +1,7 @@
 # MUTAV Stellar — Protocol Layer
 
+> **Parked (2026-12-11).** MUTAV's protocol runs on Solana: [`mutav-protocol-solana`](https://github.com/mutav-finance/mutav-protocol-solana). This repo is not maintained. Where it stood, and every issue closed when it was parked: [`docs/stellar-state-registry.md`](./docs/stellar-state-registry.md).
+
 The **Stellar protocol layer** for MUTAV Finance: the `Fund` Soroban contract + the TypeScript SDK that consumers use to read chain state and compose transactions. Part of the NearX acceleration program.
 
 > **Status: not audited.** The contracts have had internal review only, with no third-party audit. Do not use with real funds. The SDK is not yet published to npm; install from source (see [Setup](#setup)).
